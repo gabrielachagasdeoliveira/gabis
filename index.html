@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioFazenda - Animais e Agro Sustentável</title>
+    <style>
+        /* Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9f6;
+            color: #2f3e46;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: #113f27;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #a3b18a;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #a3b18a;
+        }
+
+        /* Banner */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 42px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.6); }
+        .hero p { font-size: 18px; max-width: 700px; margin-bottom: 25px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
+
+        .btn-cta {
+            background-color: #52796f;
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-cta:hover { background-color: #354f52; }
+
+        /* Conteúdo Educativo */
+        .info-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .info-section h2 {
+            text-align: center;
+            color: #113f27;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 4px solid #52796f;
+        }
+
+        .info-card h3 { color: #2f3e46; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+
+        /* Área do Jogo */
+        .game-section {
+            background-color: #cad2c5;
+            padding: 60px 20px;
+        }
+
+        .game-title {
+            text-align: center;
+            color: #113f27;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .game-subtitle {
+            text-align: center;
+            color: #4f5d56;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .game-wrapper {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .game-wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* Placar do Jogo */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            background: #f4f7f1;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .score-box span { display: block; font-size: 22px; margin-top: 5px; }
+        .score-box.money span { color: #b58209; }
+        .score-box.soil span { color: #386641; }
+        .score-box.welfare span { color: #bc4749; }
+
+        /* Painel Visual da Fazenda */
+        .farm-visual {
+            background: #e8f0e6;
+            border: 3px dashed #a3b18a;
+            border-radius: 12px;
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        /* Botões de Ação */
+        .actions-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .actions-layout { grid-template-columns: 1fr; }
+        }
+
+        .btn-game {
+            background-color: #354f52;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-game:hover { background-color: #2f3e46; transform: translateY(-2px); }
+        .btn-game small { font-weight: normal; color: #cbd5e1; margin-top: 4px; font-size: 12px; }
+
+        /* Painel de Controle Lateral */
+        .side-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .instructions h4 { color: #113f27; margin-bottom: 10px; }
+        .instructions p { font-size: 13px; color: #555; margin-bottom: 8px; }
+
+        .log-display {
+            background: #222;
+            color: #a3b18a;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            height: 120px;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+
+        .btn-reset {
+            background: #bc4749;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #113f27;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🍀Fazenda sustentável</div>
+        <nav>
+            <a href="#aprender">Aprender</a>
+            <a href="#jogar">Jogar Simulador</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>O Espaço dos Animais na Fazenda Sustentável</h1>
+        <p>Descubra como vacas, galinhas e a natureza trabalham juntos. Criar animais com respeito e sustentabilidade protege o planeta e alimenta o futuro.</p>
+        <a href="#jogar" class="btn-cta">Ir para o Jogo</a>
+    </section>
+
+    <section id="aprender" class="info-section">
+        <h2>Como funciona a Integração Animal-Natureza?</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🐄 Bem-Estar Animal e as Árvores</h3>
+                <p>Em uma fazenda sustentável, os animais não ficam sob o sol forte o dia todo. Plantar árvores no pasto (Sistemas Silvipastoris) cria sombras frescas. Animais sem estresse térmico produzem melhor e vivem muito mais felizes!</p>
+            </div>
+            <div class="info-card">
+                <h3>🐓 Galinhas: As Protetoras Naturais</h3>
+                <p>Galinhas criadas soltas ciscam o solo, comem insetos que poderiam virar pragas nas plantações e ainda espalham adubo natural por onde passam. Elas reduzem totalmente a necessidade de venenos químicos.</p>
+            </div>
+            <div class="info-card">
+                <h3>🔄 O Pastoreio Rotacionado</h3>
+                <p>Em vez de deixar o gado no mesmo pasto até a terra virar poeira, os fazendeiros sustentáveis dividem o terreno em piquetes. Os animais comem em uma área e depois mudam para outra, dando tempo para o capim crescer e o solo descansar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="jogar" class="game-section">
+        <h2 class="game-title">🎮 Jogo: Eco-Pecuária Inteligente</h2>
+        <p class="game-subtitle">Crianças e adultos: gerenciem os animais com carinho e equilíbrio! Alcancem 500 Moedas sem esgotar a fazenda.</p>
+
+        <div class="game-wrapper">
+            <div>
+                <div class="scoreboard">
+                    <div class="score-box money">💰 Ouro <span id="game-money">150</span></div>
+                    <div class="score-box soil">🟫 Solo <span id="game-soil">70%</span></div>
+                    <div class="score-box welfare">❤️ Bem-Estar <span id="game-welfare">60%</span></div>
+                </div>
+
+                <div class="farm-visual" id="farm-visual">
+                    🌾 🌾 🚜 🌾 🌾
+                </div>
+
+                <div class="actions-layout">
+                    <button class="btn-game" onclick="buyAnimal('cow')">
+                        🐄 Trazer Gado (+Lucro)
+                        <small>Custo: 40 | Solo: -15% | Bem-estar: -10%</small>
+                    </button>
+                    <button class="btn-game" onclick="buyAnimal('chicken')">
+                        🐓 Galinhas Livres
+                        <small>Custo: 30 | Solo: +5% | Lucro Moderado</small>
+                    </button>
+                    <button class="btn-game" onclick="applyPractice('trees')">
+                        🌳 Plantar Sombreamento
+                        <small>Custo: 50 | Bem-estar: +25% | Solo: +5%</small>
+                    </button>
+                    <button class="btn-game" onclick="applyPractice('rotation')">
+                        🔄 Rodar o Pasto
+                        <small>Custo: 20 | Solo: +25% | Bem-estar: +5%</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="instructions">
+                    <h4>🎯 Regras do Desafio:</h4>
+                    <p>• <strong>Gado (🐄):</strong> Dá muito lucro, mas se não houver árvores para sombra ou rotação de pasto, o Solo e o Bem-estar despencam!</p>
+                    <p>• <strong>Galinhas (🐓):</strong> Limpam as pragas e ajudam o solo.</p>
+                    <p>• <strong>Perigo:</strong> Se o Solo ou o Bem-estar chegarem a 0%, a fazenda quebra.</p>
+                </div>
+
+                <div>
+                    <h5>📋 Histórico de Ações:</h5>
+                    <div class="log-display" id="log-display">
+                        Fazenda aberta! Compre animais ou ajuste o manejo.
+                    </div>
+                    <button class="btn-reset" onclick="resetGame()">Reiniciar Fazenda</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BioFazenda Sustentável. Desenvolvendo a consciência ambiental através do respeito aos animais.</p>
+    </footer>
+
+    <script>
+        let money = 150;
+        let soil = 70;
+        let welfare = 60;
+        let hasTrees = false;
+        let elements = ['🌾', '🚜', '🌾'];
+
+        const moneyEl = document.getElementById('game-money');
+        const soilEl = document.getElementById('game-soil');
+        const welfareEl = document.getElementById('game-welfare');
+        const visualEl = document.getElementById('farm-visual');
+        const logEl = document.getElementById('log-display');
+
+        function updateScreen() {
+            moneyEl.innerText = money;
+            soilEl.innerText = soil + "%";
+            welfareEl.innerText = welfare + "%";
+
+            // Cores dinâmicas para alertas de perigo
+            soilEl.style.color = soil < 30 ? '#bc4749' : '#386641';
+            welfareEl.style.color = welfare < 30 ? '#bc4749' : '#bc4749';
+
+            // Atualiza painel visual
+            visualEl.innerText = elements.join(' ');
+
+            checkStatus();
+        }
+
+        function addLog(text) {
+            logEl.innerHTML += `<br>• ${text}`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function buyAnimal(type) {
+            if (type === 'cow') {
+                if (money < 40) { alert("Ouro insuficiente!"); return; }
+                money -= 40;
+                
+                // Se o jogador investiu em árvores antes, a perda de bem-estar é anulada!
+                let welfareLoss = hasTrees ? 0 : 10;
+                welfare -= welfareLoss;
+                soil -= 15;
+                money += 70; // Retorno do lucro
+
+                elements.push('🐄');
+                addLog(`Gado adicionado! Venda gerou +70 de ouro. ${hasTrees ? 'A sombra protegeu o bem-estar!' : 'Falta de sombra estressou o gado (-10% bem-estar).'}`);
+            } 
+            else if (type === 'chicken') {
+                if (money < 30) { alert("Ouro insuficiente!"); return; }
+                money -= 30;
+                soil = Math.min(soil + 5, 100);
+                welfare = Math.min(welfare + 5, 100);
+                money += 45; // Retorno lucro
+
+                elements.push('🐓');
+                addLog("Galinhas soltas no piquete! Comeram insetos (+5% solo) e renderam +45 de ouro.");
+            }
+            updateScreen();
+        }
+
+        function applyPractice(action) {
+            if (action === 'trees') {
+                if (money < 50) { alert("Ouro insuficiente!"); return; }
+                money -= 50;
+                welfare = Math.min(welfare + 25, 100);
+                soil = Math.min(soil + 5, 100);
+                hasTrees = true;
+                elements.unshift('🌳');
+                addLog("Árvores plantadas! Sombra garantida para os próximos animais.");
+            } 
+            else if (action === 'rotation') {
+                if (money < 20) { alert("Ouro insuficiente!"); return; }
+                money -= 20;
+                soil = Math.min(soil + 25, 100);
+                welfare = Math.min(welfare + 5, 100);
+                addLog("Pastoreio Rotacionado ativado! O capim descansou e cresceu forte (+25% solo).");
+            }
+            updateScreen();
+        }
+
+        function checkStatus() {
+            if (soil <= 0 || welfare <= 0) {
+                alert("🚨 A Fazenda desmoronou! O solo degradou totalmente ou os animais ficaram doentes por falta de cuidado. Lembre-se: produção forte exige cuidado ecológico!");
+                resetGame();
+            } else if (money >= 500) {
+                alert("🏆 Incrível! Você alcançou a meta financeira mantendo a terra saudável e os animais felizes! Você é um verdadeiro Eco-Produtor!");
+                resetGame();
+            }
+        }
+
+        function resetGame() {
+            money = 150;
+            soil = 70;
+            welfare = 60;
+            hasTrees = false;
+            elements = ['🌾', '🚜', '🌾'];
+            logEl.innerHTML = "Fazenda reiniciada! Busque o equilíbrio perfeito.";
+            updateScreen();
+        }
+
+        // Inicialização do cenário
+        updateScreen();
+    </script>
+</body>
+</html>
